@@ -115,15 +115,16 @@ describe('AgentRegistry', () => {
   });
 
   describe('initialize', () => {
-    // TODO: Add this test once we actually have a built-in agent configured.
-    // it('should load built-in agents upon initialization', async () => {
-    //   expect(registry.getAllDefinitions()).toHaveLength(0);
+    it('should load built-in agents upon initialization', async () => {
+      expect(registry.getAllDefinitions()).toHaveLength(0);
 
-    //   await registry.initialize();
+      await registry.initialize();
 
-    //   // There are currently no built-in agents.
-    //   expect(registry.getAllDefinitions()).toEqual([]);
-    // });
+      const names = registry.getAllDefinitions().map((d) => d.name);
+      expect(names).toContain('codebase_investigator');
+      expect(names).toContain('cli_help');
+      expect(names).toContain('generalist');
+    });
 
     it('should log the count of loaded agents in debug mode', async () => {
       const debugConfig = makeMockedConfig({
